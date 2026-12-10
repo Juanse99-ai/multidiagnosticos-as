@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { IndHeader } from "@/components/ind-header";
 import { IndFooter } from "@/components/ind-footer";
 import { IndMotion } from "@/components/ind-motion";
@@ -8,11 +9,12 @@ import {
   Gauge, ScanSearch, Cpu, CarFront, Disc3, Droplets, Cog, Wrench, Snowflake, Key, Wind, Activity,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Taller Automotriz en Sabanalarga | Multidiagnósticos AS",
   description:
     "Taller automotriz en Sabanalarga: escáner, sincronización, reparación de computadoras, frenos, suspensión, inyectores y motores. Desde 2021, +2.000 órdenes de servicio.",
-};
+  path: "/taller",
+});
 
 const WA_AGENDA = "https://wa.me/573023191749?text=Hola,%20quiero%20agendar%20un%20servicio";
 const TEL = "+573003651525";

@@ -1,12 +1,35 @@
+import type { Metadata } from "next";
 import { IndHeader } from "@/components/ind-header";
 import { IndFooter } from "@/components/ind-footer";
 import { IndMotion } from "@/components/ind-motion";
 import { getPromoImages } from "@/lib/promos";
+import { pageMeta, SITE_NAME, SITE_URL } from "@/lib/seo";
 import {
   ArrowUpRight, ArrowRight, MessageCircle,
   Gauge, ScanSearch, Cpu, CarFront, Disc3, Droplets, Cog, Wrench,
   Filter, Battery, Zap, CircuitBoard, MapPin, Phone, Clock, Instagram,
 } from "lucide-react";
+
+export const metadata: Metadata = pageMeta({
+  title: "Multidiagnósticos AS | Taller automotriz y Autopartes en Sabanalarga",
+  description:
+    "Taller automotriz en Sabanalarga: diagnóstico computarizado con escáner, mantenimiento, frenos, suspensión y autopartes originales. Desde 2021. Agenda por WhatsApp.",
+  path: "/",
+  social: {
+    title: "Taller automotriz y Autopartes | Multidiagnósticos AS",
+    description: "Diagnóstico computarizado, mantenimiento y autopartes en Sabanalarga. Desde 2021, +2.000 órdenes de servicio.",
+  },
+});
+
+// Le dice a Google cómo se llama el sitio, para que en los resultados muestre
+// "Multidiagnósticos AS" encima del enlace en vez del dominio. Solo va en la home.
+const WEBSITE_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: ["Multidiagnósticos AS Sabanalarga", "Multidiagnosticos AS"],
+  url: `${SITE_URL}/`,
+};
 
 const WA = "https://wa.me/573003651525?text=Hola,%20quisiera%20informaci%C3%B3n";
 const WA_AGENDA = "https://wa.me/573023191749?text=Hola,%20quiero%20agendar%20un%20servicio";
@@ -49,6 +72,7 @@ export default function Home() {
   const promoImgs = getPromoImages();
   return (
     <div className="ind">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_LD) }} />
       <IndHeader />
       <IndMotion />
 

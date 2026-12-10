@@ -257,8 +257,8 @@ html { scroll-padding-top: 104px; } /* los anclajes (#servicios, #contacto) no q
 
 .ind-book { background: var(--ink); color: #EDEDEA; }
 .ind-book .in { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 56px 24px; max-width: 1080px; margin: 0 auto; align-items: center; }
-.ind-book h2 { font-weight: 900; font-size: clamp(2rem, 4.6vw, 3.2rem); text-transform: uppercase; line-height: 0.96; margin: 12px 0 0; }
-.ind-book h2 .blue { color: #6E8BFF; }
+.ind-book :is(h1, h2) { font-weight: 900; font-size: clamp(2rem, 4.6vw, 3.2rem); text-transform: uppercase; line-height: 0.96; margin: 12px 0 0; }
+.ind-book :is(h1, h2) .blue { color: #6E8BFF; }
 .ind-book p { color: #ADADA8; margin: 16px 0 0; max-width: 380px; }
 .ind-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ind-form .f { display: flex; flex-direction: column; gap: 6px; }
