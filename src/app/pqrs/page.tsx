@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { IndHeader } from "@/components/ind-header";
 import { IndFooter } from "@/components/ind-footer";
 import { IndPqrsForm } from "@/components/ind-pqrs-form";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Radicar PQRS | Multidiagnósticos AS",
   description:
     "Radica peticiones, quejas, reclamos, sugerencias o solicitudes sobre tus datos personales. Te damos un número de radicado y respondemos en máximo 15 días hábiles.",
-  alternates: { canonical: "/pqrs" },
-};
+  path: "/pqrs",
+});
 
 export default function PqrsPage() {
   return (

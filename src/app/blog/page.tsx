@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { IndHeader } from "@/components/ind-header";
 import { IndFooter } from "@/components/ind-footer";
 import { POSTS } from "@/lib/posts";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Blog: consejos de mantenimiento | Multidiagnósticos AS",
   description:
     "Consejos prácticos de mantenimiento automotriz: aceite, diagnóstico computarizado, frenos y más. Del taller Multidiagnósticos AS en Sabanalarga.",
-  alternates: { canonical: "https://www.multidiagnosticosas.com/blog" },
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (

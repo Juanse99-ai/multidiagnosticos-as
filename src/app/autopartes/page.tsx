@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { IndHeader } from "@/components/ind-header";
 import { IndFooter } from "@/components/ind-footer";
 import { IndMotion } from "@/components/ind-motion";
 import { IndCatalog } from "@/components/ind-catalog";
 import { ArrowUpRight, MessageCircle, Filter, Battery, Droplets, Zap, CircuitBoard, Disc3 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Autopartes y Repuestos | Multidiagnósticos AS",
   description:
     "Baterías, aceites, filtros, bujías y bobinas de las mejores marcas. Cotiza por WhatsApp y recoge en Sabanalarga o te lo enviamos.",
-};
+  path: "/autopartes",
+  image: "/cats/baterias-bg.jpg",
+});
 
 const WA = "https://wa.me/573003651525?text=Hola,%20quisiera%20información%20sobre%20repuestos";
 const CATS = [

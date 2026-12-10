@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { IndHeader } from "@/components/ind-header";
 import { IndFooter } from "@/components/ind-footer";
 import { IndMotion } from "@/components/ind-motion";
 import { IndBookForm } from "@/components/ind-book-form";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Agendar Servicio | Multidiagnósticos AS",
   description:
     "Agenda tu cita en Multidiagnósticos AS, Sabanalarga. Diagnóstico, cambio de aceite, frenos, suspensión y más. Confirmación por WhatsApp.",
-};
+  path: "/agendar",
+});
 
 const STEPS = [
   { n: "01", t: "Llena el formulario", d: "Elige el servicio, la fecha y los datos de tu vehículo." },
@@ -24,7 +26,7 @@ export default function AgendarPage() {
 
       <section className="ind-book"><div className="in">
         <div>
-          <h2>Tu cita, <span className="blue">sin filas.</span></h2>
+          <h1>Tu cita, <span className="blue">sin filas.</span></h1>
           <p>Reserva tu diagnóstico o mantenimiento. Te confirmamos por WhatsApp en minutos. Desde 2021 y más de 2.000 órdenes de servicio.</p>
         </div>
         <IndBookForm />

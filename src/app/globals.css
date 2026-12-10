@@ -257,8 +257,8 @@ html { scroll-padding-top: 104px; } /* los anclajes (#servicios, #contacto) no q
 
 .ind-book { background: var(--ink); color: #EDEDEA; }
 .ind-book .in { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 56px 24px; max-width: 1080px; margin: 0 auto; align-items: center; }
-.ind-book h2 { font-weight: 900; font-size: clamp(2rem, 4.6vw, 3.2rem); text-transform: uppercase; line-height: 0.96; margin: 12px 0 0; }
-.ind-book h2 .blue { color: #6E8BFF; }
+.ind-book :is(h1, h2) { font-weight: 900; font-size: clamp(2rem, 4.6vw, 3.2rem); text-transform: uppercase; line-height: 0.96; margin: 12px 0 0; }
+.ind-book :is(h1, h2) .blue { color: #6E8BFF; }
 .ind-book p { color: #ADADA8; margin: 16px 0 0; max-width: 380px; }
 .ind-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ind-form .f { display: flex; flex-direction: column; gap: 6px; }
@@ -404,6 +404,12 @@ html { scroll-padding-top: 104px; } /* los anclajes (#servicios, #contacto) no q
 .ind-article .acta h2 { font-weight: 800; font-size: 1.3rem; text-transform: uppercase; letter-spacing: -0.01em; margin: 0; }
 .ind-article .acta p { color: var(--mut); line-height: 1.55; margin: 10px 0 18px; max-width: 56ch; }
 .ind-article .acta .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.ind-article .more-posts { margin-top: 48px; }
+.ind-article .more-posts h2 { font-weight: 800; font-size: 1.3rem; text-transform: uppercase; letter-spacing: -0.01em; margin: 0; }
+.ind-article .more-posts .ind-bloglist { margin-top: 14px; }
+.ind-article .more-posts .item { padding: 18px 0; }
+.ind-article .more-posts .item .meta { margin-top: 0; }
+.ind-article .more-posts .item .t { font-size: clamp(1.05rem, 2.2vw, 1.3rem); margin-bottom: 0; }
 
 /* Botón flotante de WhatsApp (no usa la clase "fixed" para no caer en la regla que oculta el chrome viejo) */
 .ind-wa { position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 10px 26px rgba(0,0,0,0.22); transition: transform 0.18s ease, box-shadow 0.18s ease; }

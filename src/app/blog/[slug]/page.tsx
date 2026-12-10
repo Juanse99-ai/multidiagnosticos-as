@@ -31,6 +31,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const post = getPost(slug);
   if (!post) notFound();
 
+  // Los tres artículos siguientes en la lista (en ciclo), para que cada artículo
+  // reciba enlaces desde otros y no dependa solo del índice /blog.
+  const at = POSTS.findIndex((p) => p.slug === post.slug);
+  const more = [1, 2, 3].map((step) => POSTS[(at + step) % POSTS.length]).filter((p) => p.slug !== post.slug);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -76,6 +81,20 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <a className="ind-btn-ghost" style={{ color: "var(--ink)" }} href={WA} target="_blank" rel="noopener"><MessageCircle size={18} /> Escríbenos</a>
           </div>
         </div>
+
+        {more.length > 0 && (
+          <div className="more-posts">
+            <h2>Sigue leyendo</h2>
+            <div className="ind-bloglist">
+              {more.map((p) => (
+                <a className="item" href={`/blog/${p.slug}`} key={p.slug}>
+                  <div className="meta mono">{p.category} · {p.readMins} min</div>
+                  <div className="t">{p.title}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div></div></article>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
