@@ -4,6 +4,7 @@ import { IndFooter } from "@/components/ind-footer";
 import { IndMotion } from "@/components/ind-motion";
 import { getPromoImages } from "@/lib/promos";
 import { pageMeta, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { POSTS } from "@/lib/posts";
 import {
   ArrowUpRight, ArrowRight, MessageCircle,
   Gauge, ScanSearch, Cpu, CarFront, Disc3, Droplets, Cog, Wrench,
@@ -30,6 +31,10 @@ const WEBSITE_LD = {
   alternateName: ["Multidiagnósticos AS Sabanalarga", "Multidiagnosticos AS"],
   url: `${SITE_URL}/`,
 };
+
+// Los tres artículos más recientes del blog. Enlazarlos desde la home es lo que le
+// permite a Google descubrirlos: sin esto solo se llega a ellos pasando por /blog.
+const LATEST_POSTS = [...POSTS].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
 
 const WA = "https://wa.me/573003651525?text=Hola,%20quisiera%20informaci%C3%B3n";
 const WA_AGENDA = "https://wa.me/573023191749?text=Hola,%20quiero%20agendar%20un%20servicio";
@@ -170,6 +175,21 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section className="ind-sec" style={{ paddingTop: 0 }}><div className="wrap">
+        <SecHead k="Blog" a="Consejos del" b="taller." />
+        <div className="ind-bloglist" style={{ marginTop: 30 }}>
+          {LATEST_POSTS.map((p) => (
+            <a className="item" href={`/blog/${p.slug}`} key={p.slug}>
+              <div className="meta mono">{p.category} · {p.date} · {p.readMins} min</div>
+              <div className="t">{p.title}</div>
+              <div className="d">{p.description}</div>
+              <span className="more">Leer artículo <ArrowRight size={14} /></span>
+            </a>
+          ))}
+        </div>
+        <div style={{ marginTop: 22 }}><a className="ind-btn" href="/blog">Ver todos los artículos <ArrowRight size={16} /></a></div>
+      </div></section>
 
       <section className="ind-book" id="agenda"><div className="in">
         <div>
