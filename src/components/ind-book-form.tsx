@@ -3,6 +3,7 @@
 import * as React from "react";
 import { MessageCircle } from "lucide-react";
 import { StatefulButton } from "@/components/ui/stateful-button";
+import { track } from "@/lib/meta-pixel";
 
 const WA = "573023191749";
 
@@ -31,6 +32,9 @@ export function IndBookForm() {
     ].join("\n");
 
     const url = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+
+    // Meta Pixel (solo si aceptó cookies de marketing). No se envían datos personales.
+    track("Lead", { content_name: "Agendar cita", content_category: g("servicio") });
 
     // Se abre dentro del mismo clic para que el navegador no lo bloquee. Sin
     // "noopener" en window.open (con él siempre devuelve null) para poder detectar

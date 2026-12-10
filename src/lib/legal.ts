@@ -149,7 +149,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
     title: "Política de Cookies",
     description:
       "Qué cookies usa este sitio, para qué sirven y cómo cambiar tu elección en cualquier momento.",
-    updated: UPDATED,
+    updated: "10 de diciembre de 2026",
     body: [
       { type: "h2", text: "Qué son las cookies" },
       { type: "p", text: "Son pequeños archivos que un sitio web guarda en tu navegador para recordar información entre una visita y otra." },
@@ -157,7 +157,12 @@ export const LEGAL_DOCS: LegalDoc[] = [
       { type: "ul", items: [
         "Necesaria, propia: «mdas_consent». Guarda tu elección sobre cookies para no volver a preguntarte. Dura 6 meses. No te identifica.",
       ] },
-      { type: "p", text: "Hoy no usamos cookies analíticas ni de marketing. Si en el futuro las usamos, por ejemplo para medir visitas o para publicidad, solo se activarán si las aceptas en el aviso de cookies, y actualizaremos esta política." },
+      { type: "p", text: "Hoy no usamos cookies analíticas." },
+      { type: "h2", text: "Cookies de marketing (solo si las aceptas)" },
+      { type: "ul", items: [
+        "Píxel de Meta (Facebook e Instagram), de terceros: se activa solo si aceptas las cookies de marketing. Nos dice cuántas personas que vieron nuestros anuncios visitan el sitio, nos escriben por WhatsApp o agendan una cita, para medir y mejorar la publicidad. Puede guardar cookies como «_fbp» (hasta 90 días). No enviamos a Meta tu nombre, teléfono ni placa. Meta trata estos datos según su propia política de privacidad.",
+      ] },
+      { type: "p", text: "Si rechazas las cookies de marketing, el píxel no se carga. Si las aceptaste y luego las retiras, dejamos de enviar información a Meta." },
       { type: "h2", text: "Servicios de terceros" },
       { type: "ul", items: [
         "Mapa de ubicación: se carga desde los servidores de Mapbox, que puede guardar datos técnicos en tu navegador para que el mapa funcione.",
