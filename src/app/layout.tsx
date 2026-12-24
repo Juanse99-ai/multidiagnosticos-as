@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { MetaPixel } from "@/components/meta-pixel";
 
-const archivo = Archivo({
+// La fuente va en el proyecto: descargarla de Google Fonts hacía fallar el build en
+// Vercel. Un solo archivo variable, declarado solo en los grosores que usa el diseño.
+const archivo = localFont({
   variable: "--f-archivo",
-  subsets: ["latin"],
-  weight: ["400", "700", "800", "900"],
   display: "swap",
+  src: [
+    { path: "../fonts/archivo-latin.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/archivo-latin.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/archivo-latin.woff2", weight: "800", style: "normal" },
+    { path: "../fonts/archivo-latin.woff2", weight: "900", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {

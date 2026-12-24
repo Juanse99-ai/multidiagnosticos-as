@@ -1,11 +1,38 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Manrope, Bricolage_Grotesque, Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import { CalendarCheck, MessageCircle, ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
 
-const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "700", "800"], variable: "--f-manrope" });
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--f-bricolage" });
-const archivo = Archivo({ subsets: ["latin"], weight: ["400", "600", "800", "900"], variable: "--f-archivo" });
+const manrope = localFont({
+  variable: "--f-manrope",
+  display: "swap",
+  src: [
+    { path: "../../../fonts/manrope-latin.woff2", weight: "400", style: "normal" },
+    { path: "../../../fonts/manrope-latin.woff2", weight: "500", style: "normal" },
+    { path: "../../../fonts/manrope-latin.woff2", weight: "700", style: "normal" },
+    { path: "../../../fonts/manrope-latin.woff2", weight: "800", style: "normal" },
+  ],
+});
+const bricolage = localFont({
+  variable: "--f-bricolage",
+  display: "swap",
+  src: [
+    { path: "../../../fonts/bricolage-grotesque-latin.woff2", weight: "400", style: "normal" },
+    { path: "../../../fonts/bricolage-grotesque-latin.woff2", weight: "600", style: "normal" },
+    { path: "../../../fonts/bricolage-grotesque-latin.woff2", weight: "700", style: "normal" },
+    { path: "../../../fonts/bricolage-grotesque-latin.woff2", weight: "800", style: "normal" },
+  ],
+});
+const archivo = localFont({
+  variable: "--f-archivo",
+  display: "swap",
+  src: [
+    { path: "../../../fonts/archivo-latin.woff2", weight: "400", style: "normal" },
+    { path: "../../../fonts/archivo-latin.woff2", weight: "600", style: "normal" },
+    { path: "../../../fonts/archivo-latin.woff2", weight: "800", style: "normal" },
+    { path: "../../../fonts/archivo-latin.woff2", weight: "900", style: "normal" },
+  ],
+});
 
 export const metadata: Metadata = { title: "Direcciones — Multidiagnósticos AS", robots: { index: false, follow: false } };
 
