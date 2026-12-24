@@ -172,6 +172,12 @@ html { scroll-padding-top: 104px; } /* los anclajes (#servicios, #contacto) no q
 .ind-cta:hover { background: var(--acc-d); }
 .ind-burger { display: none; margin-left: auto; background: none; border: 0; padding: 9px; color: var(--ink); cursor: pointer; align-items: center; justify-content: center; }
 .ind-mobnav { display: none; }
+/* Tableta acostada: menú más compacto para que el logo conserve su ancho */
+@media (min-width: 861px) and (max-width: 980px) {
+  .ind-nav { gap: 11px; }
+  .ind-nav a { font-size: 12px; letter-spacing: 0.02em; }
+  .ind-header .ind-cta-pill { padding: 11px 12px; }
+}
 
 /* Header: barra crema sólida siempre (el logo se ve nítido sobre fondo claro). */
 
