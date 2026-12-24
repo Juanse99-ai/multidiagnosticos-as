@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { IndHeader } from "@/components/ind-header";
 import { IndFooter } from "@/components/ind-footer";
 import { IndMotion } from "@/components/ind-motion";
@@ -7,6 +8,19 @@ import {
   Gauge, ScanSearch, Cpu, CarFront, Disc3, Droplets, Cog, Wrench,
   Filter, Battery, Zap, CircuitBoard, MapPin, Phone, Clock, Instagram,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+// Nombre del sitio para los resultados de Google. Va solo en el inicio.
+const WEBSITE_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Multidiagnósticos AS",
+  alternateName: "Multidiagnosticos AS",
+  url: "https://www.multidiagnosticosas.com/",
+};
 
 const WA = "https://wa.me/573003651525?text=Hola,%20quisiera%20informaci%C3%B3n";
 const WA_AGENDA = "https://wa.me/573023191749?text=Hola,%20quiero%20agendar%20un%20servicio";
@@ -173,6 +187,7 @@ export default function Home() {
       </div></section>
 
       <IndFooter />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_LD) }} />
     </div>
   );
 }

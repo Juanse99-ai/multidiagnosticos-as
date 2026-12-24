@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Taller Automotriz en Sabanalarga | Multidiagnósticos AS",
   description:
     "Taller automotriz en Sabanalarga: escáner, sincronización, reparación de computadoras, frenos, suspensión, inyectores y motores. Desde 2021, +2.000 órdenes de servicio.",
+  alternates: { canonical: "/taller" },
 };
 
 const WA_AGENDA = "https://wa.me/573023191749?text=Hola,%20quiero%20agendar%20un%20servicio";

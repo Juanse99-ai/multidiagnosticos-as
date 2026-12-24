@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Autopartes y Repuestos | Multidiagnósticos AS",
   description:
     "Baterías, aceites, filtros, bujías y bobinas de las mejores marcas. Cotiza por WhatsApp y recoge en Sabanalarga o te lo enviamos.",
+  alternates: { canonical: "/autopartes" },
 };
 
 const WA = "https://wa.me/573003651525?text=Hola,%20quisiera%20información%20sobre%20repuestos";

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Agendar Servicio | Multidiagnósticos AS",
   description:
     "Agenda tu cita en Multidiagnósticos AS, Sabanalarga. Diagnóstico, cambio de aceite, frenos, suspensión y más. Confirmación por WhatsApp.",
+  alternates: { canonical: "/agendar" },
 };
 
 const STEPS = [

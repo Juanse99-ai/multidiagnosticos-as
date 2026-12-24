@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   description:
     "Taller automotriz en Sabanalarga: diagnóstico computarizado con escáner, mantenimiento, frenos, suspensión y autopartes originales. Desde 2021. Agenda por WhatsApp.",
   metadataBase: new URL("https://www.multidiagnosticosas.com"),
-  alternates: { canonical: "/" },
+  // Sin canonical aquí: las páginas lo heredarían y Google las tomaría como copias
+  // del inicio. Cada página define el suyo.
   openGraph: {
     type: "website",
     siteName: "Multidiagnósticos AS",
@@ -23,7 +24,8 @@ export const metadata: Metadata = {
     title: "Taller automotriz y Autopartes | Multidiagnósticos AS",
     description:
       "Diagnóstico computarizado, mantenimiento y autopartes en Sabanalarga. Desde 2021, +2.000 órdenes de servicio.",
-    url: "https://www.multidiagnosticosas.com/",
+    // "./" se resuelve con la ruta de cada página, así ninguna hereda la del inicio.
+    url: "./",
     images: ["/hero/banner.jpg"],
   },
   twitter: {
